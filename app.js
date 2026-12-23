@@ -1,6 +1,6 @@
 /* ===================== FitCore Home — app logic ===================== */
 'use strict';
-const APP_VERSION = '2026-10-16.1'; // bumped on every deploy — check against Settings to confirm the device isn't on stale cached code
+const APP_VERSION = '2026-12-23.1'; // bumped on every deploy — check against Settings to confirm the device isn't on stale cached code
 
 /* ---------- small utils ---------- */
 const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
@@ -99,9 +99,36 @@ const EXERCISES = {
   band_tricep: { name: 'پشت‌بازو با کش (انکر بالای درب)', equipment: ['کش مقاومتی'], category: 'strength',
     video: 'https://www.youtube.com/watch?v=BI7NaJ3qPRU',
     cues: ['کش رو بالای درب انکر کن، دسته‌ها رو با دو دست بالای سینه بگیر', 'آرنج‌ها ثابت کنار بدن، فقط ساعد رو به پایین فشار بده تا دست‌ها صاف بشن', 'در پایین پشت‌بازو رو منقبض کن، برگشت کنترل‌شده'] },
-  walking_lunge: { name: 'لانژ راه‌رونده با دمبل', equipment: ['دمبل'], category: 'strength',
-    video: 'https://www.youtube.com/watch?v=I34ysEkPK7w',
-    cues: ['دمبل‌ها کنار بدن، یک قدم بلند جلو بردار', 'زانوی عقب نزدیک زمین، زانوی جلو بالای مچ پا', 'با فشار پای جلو بلند شو و قدم بعد را بردار'] },
+  push_up: { name: 'شنا سوئدی', equipment: ['مت'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=push+up+proper+form',
+    cues: ['دست‌ها کمی بازتر از عرض شانه، بدن از سر تا پاشنه یک خط صاف', 'آرنج‌ها با زاویه‌ی ۴۵ درجه از بدن، سینه تا نزدیک زمین پایین بیاد', 'اگه سخت بود روی زانو انجام بده؛ اگه راحت بود پاها رو بالاتر بذار یا آهسته‌تر پایین بیا'] },
+  floor_fly: { name: 'قفسه سینه دمبل روی مت', equipment: ['دمبل', 'مت'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=dumbbell+floor+fly',
+    cues: ['روی مت دراز بکش، دمبل‌ها بالای سینه با کف دست رو به هم', 'با آرنج کمی خم، دست‌ها رو مثل بغل کردن باز کن تا بازو آروم به زمین برسه', 'با انقباض سینه دمبل‌ها رو دوباره بالای سینه به هم برسون'] },
+  one_arm_row: { name: 'زیربغل تک‌دست دمبل (دست روی زانو)', equipment: ['دمبل'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=one+arm+dumbbell+row+no+bench',
+    cues: ['یک پا جلو، دست آزاد روی زانوی جلو، کمر صاف و موازی زمین‌تر', 'دمبل رو با آرنج نزدیک بدن به سمت لگن بکش، نه به سمت سینه', 'در بالا زیربغل رو منقبض کن، پایین‌آوردن آهسته؛ همه‌ی ست‌های یک دست، بعد دست دیگه'] },
+  band_pulldown: { name: 'لت با کش (زانو زده، انکر بالای درب)', equipment: ['کش مقاومتی'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=resistance+band+lat+pulldown+door+anchor',
+    cues: ['کش رو بالای درب انکر کن و رو به درب زانو بزن', 'دسته‌ها رو با دست‌های صاف بالای سر بگیر و با کشیدن آرنج‌ها به سمت پهلو پایین بیار', 'سینه بالا، کتف‌ها پایین و عقب؛ پهن شدن پشت رو حس کن'] },
+  band_face_pull: { name: 'فیس‌پول با کش', equipment: ['کش مقاومتی'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=resistance+band+face+pull',
+    cues: ['کش رو هم‌ارتفاع صورت انکر کن، رو به درب بایست', 'دسته‌ها رو به سمت صورت بکش و آرنج‌ها رو بالا و باز نگه دار', 'در انتها کتف‌ها رو به هم فشار بده؛ برای سرشانه‌ی عقب و صاف شدن فرم شانه عالیه'] },
+  reverse_fly: { name: 'نشر خم دمبل (سرشانه عقب)', equipment: ['دمبل'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=bent+over+dumbbell+reverse+fly',
+    cues: ['از لگن خم شو، کمر صاف، دمبل سبک زیر سینه', 'با آرنج کمی خم، دست‌ها رو از پهلو تا هم‌سطح شانه باز کن', 'شانه‌ها بالا نیان، با کنترل پایین بیار'] },
+  hammer_curl: { name: 'جلوبازو چکشی با دمبل', equipment: ['دمبل'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=dumbbell+hammer+curl',
+    cues: ['کف دست‌ها رو به هم (مثل گرفتن چکش)', 'آرنج‌ها چسبیده به بدن، فقط ساعد بالا بیاد', 'برای قطر بازو و ساعد؛ بدن تاب نخوره'] },
+  band_curl: { name: 'جلوبازو با کش', equipment: ['کش مقاومتی'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=resistance+band+bicep+curl',
+    cues: ['وسط کش رو زیر دو پا نگه دار، دسته‌ها با کف دست رو به جلو', 'آرنج‌ها ثابت، دسته‌ها رو تا جلوی شانه بالا بیار', 'در بالا ۱ ثانیه مکث و فشار، پایین‌آوردن آهسته (کش در کل دامنه کشش ثابت می‌ده)'] },
+  overhead_tricep_ext: { name: 'پشت‌بازو دمبل بالای سر', equipment: ['دمبل'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=dumbbell+overhead+tricep+extension',
+    cues: ['یک دمبل رو با دو دست بالای سر بگیر', 'آرنج‌ها رو به جلو و نزدیک سر نگه دار، دمبل رو پشت سر پایین ببر', 'با صاف کردن آرنج بالا بیار؛ شکم منقبض تا کمر قوس نکنه'] },
+  floor_skull_crusher: { name: 'پشت‌بازو خوابیده دمبل روی مت', equipment: ['دمبل', 'مت'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=dumbbell+skull+crusher+floor',
+    cues: ['روی مت دراز بکش، دمبل‌ها بالای سینه با کف دست رو به هم', 'فقط از آرنج خم کن و دمبل‌ها رو کنار سر پایین بیار', 'بازوها ثابت بمونن، با صاف کردن آرنج برگرد'] },
   band_chest_press: { name: 'پرس سینه ایستاده با کش', equipment: ['کش مقاومتی'], category: 'strength',
     video: 'https://www.youtube.com/watch?v=6-86jEAXA08',
     cues: ['کش رو با بند بالای درب (لولا یا لبه‌ی بالای درب) انکر کن، تقریباً هم‌ارتفاع سینه', 'پشت به درب بایست، دسته رو با دو دست بگیر و رو به جلو فشار بده', 'یک قدم جلوتر برو تا کش کشیده بمونه، برگشت رو آهسته و کنترل‌شده انجام بده'] },
@@ -127,9 +154,6 @@ const EXERCISES = {
   high_knee_march: { name: 'مارچ سرجا با بالازانو', equipment: ['بدون وسیله'], category: 'cardio',
     video: 'https://www.youtube.com/watch?v=-aQbL65YHR0',
     cues: ['سرجا راه برو و زانوها رو یکی‌یکی تا ارتفاع کمر بالا بیار', 'بدون پرش، فقط با سرعت قدم بردار', 'دست‌ها هم‌زمان و ریتمیک تاب بخورن، شکم منقبض بمونه'] },
-  squat_pulse: { name: 'اسکوات نبضی', equipment: ['بدون وسیله'], category: 'cardio',
-    video: 'https://www.youtube.com/watch?v=OXKOvVi-ZT4',
-    cues: ['تا نیمه‌ی اسکوات پایین برو و همون‌جا بمون', 'با حرکت کوچیک و کنترل‌شده بالا-پایین (نبض) بزن، بدون صاف‌شدن کامل زانو', 'وزن روی پاشنه، زانو هم‌جهت نوک پا'] },
   plank_shoulder_tap: { name: 'پلانک با لمس شانه', equipment: ['مت'], category: 'core',
     video: 'https://www.youtube.com/watch?v=eT93C-xUZI8',
     cues: ['در پلانک دست باز قرار بگیر', 'هر بار یک دست را به شانه مخالف بزن', 'لگن ثابت بماند و تاب نخورد'] },
@@ -140,9 +164,9 @@ const EXERCISES = {
     video: 'https://www.youtube.com/watch?v=Ujf5ELfqI7o',
     cues: ['روی یک آرنج و لبه پا تکیه بده', 'بدن یک خط صاف، باسن پایین نیفتد', 'دست دیگر رو به سقف باز شود'] },
 
-  bike_recovery: { name: 'رکاب سبک ریکاوری', equipment: ['دوچرخه اسپینینگ'], category: 'cardio',
+  bike_zone2: { name: 'رکاب زون ۲ (چربی‌سوزی)', equipment: ['دوچرخه اسپینینگ'], category: 'cardio',
     video: 'https://www.youtube.com/watch?v=v1-rdXGFzW4',
-    cues: ['مقاومت کم، فقط برای باز شدن پاها بعد از هفته سنگین', 'ضربان قلب باید پایین و راحت بماند، نه نفس‌نفس‌زدن', 'روی اپ FitShow ریتم ثابت و آرام را چک کن'] },
+    cues: ['مقاومت متوسط، ریتم ثابت؛ باید بتونی جمله‌های کوتاه حرف بزنی ولی آواز نه', 'ضربان حدوداً ۱۱۵ تا ۱۳۵؛ این شدت بیشترین سهم سوخت از چربی رو داره', 'روی اپ FitShow ریتم و زمان رو چک کن؛ هر هفته ۵ دقیقه اضافه کن تا ۴۰ دقیقه'] },
 
   cat_cow: { name: 'کت-کاو', equipment: ['مت'], category: 'recovery',
     video: 'https://www.youtube.com/watch?v=1P_auHRJdNg',
@@ -191,61 +215,72 @@ const CORRECTIVE_BLOCK = {
 
 /* ---------- 3-day program (≤45 دقیقه هر جلسه) ---------- */
 const DAY_PLANS = [
-  { key: 'A', title: 'تمام‌بدن ۱ + شکم', category: 'strength', estMinutes: 38,
-    warmup: ['۳ دقیقه گرم کردن: چرخش شانه، کشش سینه با کش، ۱۰ چمباتمه بدون وزنه'],
+  { key: 'A', title: 'بالاتنه ۱: سینه، سرشانه، پشت‌بازو + شکم', category: 'strength', estMinutes: 44,
+    warmup: ['۴ دقیقه گرم کردن: چرخش شانه و مچ، کشش سینه با کش، ۱۰ شنا روی زانو، ۱ ست خیلی سبک پرس سینه'],
     blocks: [
-      { title: 'حرکات اصلی', items: [
-        { ex: 'goblet_squat', sets: 3, reps: '۱۲', restSec: 60 },
-        { ex: 'floor_press', sets: 3, reps: '۱۲', restSec: 60 },
-        { ex: 'band_row', sets: 3, reps: '۱۲', restSec: 60 },
-        { ex: 'shoulder_press', sets: 3, reps: '۱۵', restSec: 45 },
-        { ex: 'bicep_curl', sets: 3, reps: '۱۵', restSec: 45 },
+      { title: 'حرکات اصلی (حجم بالاتنه)', items: [
+        { ex: 'floor_press', sets: 4, reps: '۸-۱۲', restSec: 75 },
+        { ex: 'push_up', sets: 3, reps: 'حداکثر (۲ تکرار ذخیره)', restSec: 60 },
+        { ex: 'shoulder_press', sets: 3, reps: '۱۰-۱۲', restSec: 60 },
+        { ex: 'lateral_raise', sets: 3, reps: '۱۲-۱۵', restSec: 45 },
+        { ex: 'floor_skull_crusher', sets: 3, reps: '۱۰-۱۲', restSec: 45 },
       ] },
-      { title: 'فینیشر شکم', items: [
-        { ex: 'plank', sets: 3, reps: '۴۰ ثانیه', restSec: 30, durationSec: 40 },
+      { title: 'نگهداری پا (حجم کم)', items: [
+        { ex: 'goblet_squat', sets: 2, reps: '۱۲', restSec: 60 },
+      ] },
+      { title: 'شکم', items: [
+        { ex: 'plank', sets: 3, reps: '۴۵ ثانیه', restSec: 30, durationSec: 45 },
         { ex: 'bicycle_crunch', sets: 3, reps: '۲۰', restSec: 30 },
       ] },
     ], cooldown: ['۲ دقیقه کشش سینه، پشت‌بازو و شانه'] },
 
-  { key: 'B', title: 'کاردیوی متابولیک + شکم', category: 'cardio', estMinutes: 36,
-    warmup: ['۳ دقیقه گرم کردن: چرخش مفاصل + مارچ سرجا سبک'],
+  { key: 'B', title: 'بالاتنه ۲: پشت و جلوبازو + شکم', category: 'strength', estMinutes: 44,
+    warmup: ['۴ دقیقه گرم کردن: ۱ دقیقه راه رفتن سرجا، چرخش شانه، ۱۵ فیس‌پول خیلی سبک با کش'],
     blocks: [
-      { title: 'سیرکویت کاردیو (۳ ست هر حرکت)', items: [
-        { ex: 'high_knee_march', sets: 3, reps: '۴۰ ثانیه', restSec: 30, durationSec: 40 },
-        { ex: 'mountain_climber', sets: 3, reps: '۳۰ ثانیه', restSec: 30, durationSec: 30 },
-        { ex: 'squat_pulse', sets: 3, reps: '۳۰ ثانیه', restSec: 30, durationSec: 30 },
-        { ex: 'walking_lunge', sets: 3, reps: '۱۲ هر پا', restSec: 30 },
+      { title: 'حرکات اصلی (حجم پشت و بازو)', items: [
+        { ex: 'one_arm_row', sets: 3, reps: '۱۰-۱۲ هر دست', restSec: 60 },
+        { ex: 'band_pulldown', sets: 3, reps: '۱۲-۱۵', restSec: 45 },
+        { ex: 'band_face_pull', sets: 3, reps: '۱۵', restSec: 45 },
+        { ex: 'bicep_curl', sets: 3, reps: '۸-۱۲', restSec: 60 },
+        { ex: 'hammer_curl', sets: 3, reps: '۱۰-۱۲', restSec: 45 },
       ] },
-      { title: 'شکم', items: [
+      { title: 'نگهداری پا (حجم کم)', items: [
+        { ex: 'rdl', sets: 2, reps: '۱۲', restSec: 60 },
+      ] },
+      { title: 'شکم + فینیشر چربی‌سوزی', items: [
         { ex: 'leg_raise', sets: 3, reps: '۱۵', restSec: 30 },
         { ex: 'plank_shoulder_tap', sets: 3, reps: '۳۰ ثانیه', restSec: 30, durationSec: 30 },
+        { ex: 'high_knee_march', sets: 3, reps: '۴۰ ثانیه (تند)', restSec: 30, durationSec: 40 },
       ] },
-    ], cooldown: ['۵ دقیقه کشش کلی بدن و تنفس آرام'] },
+    ], cooldown: ['۲ دقیقه کشش زیربغل، جلوبازو و همسترینگ'] },
 
-  { key: 'C', title: 'تمام‌بدن ۲ + شکم', category: 'strength', estMinutes: 38,
-    warmup: ['۳ دقیقه گرم کردن: لانژ سبک بدون وزنه، چرخش لگن، کت-کاو'],
+  { key: 'C', title: 'بالاتنه ۳: حجم سینه و پشت + بازو + شکم', category: 'strength', estMinutes: 42,
+    warmup: ['۴ دقیقه گرم کردن: چرخش شانه، کت-کاو، ۱۰ شنا روی زانو، ۱۵ زیربغل سبک با کش'],
     blocks: [
-      { title: 'حرکات اصلی', items: [
-        { ex: 'rdl', sets: 3, reps: '۱۲', restSec: 60 },
-        { ex: 'band_chest_press', sets: 3, reps: '۱۵', restSec: 45 },
-        { ex: 'bent_row', sets: 3, reps: '۱۲', restSec: 60 },
-        { ex: 'lateral_raise', sets: 3, reps: '۱۵', restSec: 45 },
-        { ex: 'band_tricep', sets: 3, reps: '۱۵', restSec: 45 },
+      { title: 'حرکات اصلی (حجم بالاتنه)', items: [
+        { ex: 'bent_row', sets: 4, reps: '۸-۱۲', restSec: 75 },
+        { ex: 'band_chest_press', sets: 3, reps: '۱۲-۱۵', restSec: 45 },
+        { ex: 'floor_fly', sets: 3, reps: '۱۰-۱۲', restSec: 60 },
+        { ex: 'reverse_fly', sets: 3, reps: '۱۲-۱۵', restSec: 45 },
       ] },
-      { title: 'فینیشر شکم', items: [
+      { title: 'بازو (سوپرست: پشت‌بازو و جلوبازو پشت‌سرهم)', items: [
+        { ex: 'overhead_tricep_ext', sets: 3, reps: '۱۰-۱۲', restSec: 30 },
+        { ex: 'band_curl', sets: 3, reps: '۱۲-۱۵', restSec: 60 },
+      ] },
+      { title: 'شکم', items: [
         { ex: 'reverse_crunch', sets: 3, reps: '۱۵', restSec: 30 },
         { ex: 'side_plank', sets: 3, reps: '۳۰ ثانیه هر طرف', restSec: 30, durationSec: 30 },
       ] },
-    ], cooldown: ['۲ دقیقه کشش چهارسر ران، همسترینگ و باسن'] },
+    ], cooldown: ['۲ دقیقه کشش سینه، سرشانه و بازو'] },
 ];
 
-/* ---------- روزهای اختیاری پنج‌شنبه/جمعه (ریکاوری فعال) ---------- */
+/* ---------- روزهای اختیاری پنج‌شنبه (چربی‌سوزی) / جمعه (ریکاوری) ---------- */
 const BONUS_PLANS = {
-  4: { key: 'D', title: 'دوچرخه سبک (ریکاوری فعال)', category: 'cardio', optional: true, estMinutes: 25,
-    warmup: ['۳ دقیقه رکاب بسیار آرام برای باز شدن مفاصل'],
+  4: { key: 'D', title: 'دوچرخه زون ۲ (چربی‌سوزی)', category: 'cardio', optional: true, estMinutes: 40,
+    warmup: ['۳ دقیقه رکاب آرام برای باز شدن مفاصل'],
     blocks: [
-      { title: 'رکاب ریکاوری', items: [ { ex: 'bike_recovery', sets: '۱ جلسه', reps: '۲۰-۲۵ دقیقه با ضربان پایین و راحت', single: true } ] },
-    ], cooldown: ['۵ دقیقه کشش ساق پا و جلوی ران'] },
+      { title: 'رکاب زون ۲', items: [ { ex: 'bike_zone2', sets: '۱ جلسه', reps: '۳۰-۴۰ دقیقه با شدت متوسط (حرف زدن ممکن، آواز نه)', single: true } ] },
+    ], cooldown: ['۵ دقیقه رکاب خیلی آرام + کشش ساق و جلوی ران'] },
 
   5: { key: 'E', title: 'یوگا و انعطاف‌پذیری', category: 'recovery', optional: true, estMinutes: 25,
     warmup: [],
@@ -262,13 +297,13 @@ const BONUS_PLANS = {
 };
 
 const PROGRESSION_NOTES = [
-  'هفته ۱ — آشنایی: وزنه‌ها را سبک انتخاب کن و روی فرم صحیح تمرکز کن. HIIT: اسپرینت ۲۰ ثانیه / ریکاوری ۱۰۰ ثانیه.',
-  'هفته ۲: وزن دمبل‌ها را یک پله بالا ببر. HIIT را به اسپرینت ۳۰ ثانیه / ریکاوری ۹۰ ثانیه برسان.',
-  'هفته ۳: یک ست اضافه به حرکات اصلی اضافه کن یا تکرارها را به سقف بازه برسان. HIIT: اسپرینت ۴۰ ثانیه / ریکاوری ۸۰ ثانیه.',
-  'هفته ۴ — اوج چرخه: سنگین‌ترین وزنه ممکن با فرم درست. HIIT: اسپرینت ۴۵ ثانیه / ریکاوری ۷۵ ثانیه. بعد از این هفته دوباره از هفته ۱ با وزنه‌های جدید شروع کن.',
+  'هفته ۱ — پایه: وزنه‌ای انتخاب کن که با فرم درست، ۲-۳ تکرار مونده به ناتوانی به سقف بازه برسی. وزنه‌ی هر حرکت رو یادداشت کن.',
+  'هفته ۲ — اضافه‌بار: تو هر حرکت ۱-۲ تکرار بیشتر از هفته قبل بزن. هر حرکتی که همه‌ی ست‌هاش به سقف بازه رسید، جلسه‌ی بعد وزنه یا کش سنگین‌تر.',
+  'هفته ۳ — اوج حجم: به حرکات سینه، پشت و بازو یک ست اضافه کن (۳ ← ۴). ست آخر هر حرکت رو تا ۱ تکرار مونده به ناتوانی برو.',
+  'هفته ۴ — سبک‌سازی (دیلود): ست‌ها رو به ۲ برگردون و ۲ تکرار کمتر بزن تا عضله ریکاوری و رشد کنه. هفته‌ی بعد چرخه رو با وزنه‌های سنگین‌تر از اول شروع کن.',
 ];
 
-const NUTRITION_TIP = 'دیده‌شدن شش‌پک حدود ۷۰٪ به تغذیه بستگی دارد: کسری کالری ملایم (۳۰۰-۵۰۰ کیلوکالری کمتر از نیاز روزانه)، پروتئین ۱٫۶ تا ۲ گرم به‌ازای هر کیلوگرم وزن بدن (برای ۷۰ کیلوگرم یعنی حدود ۱۱۰-۱۴۰ گرم در روز)، آب کافی و خواب ۷-۸ ساعته را جدی بگیر.';
+const NUTRITION_TIP = 'طبق تست InBody (چربی بدن ۲۶٫۹٪، چربی احشایی سطح ۸، چربی شکم بالا، بازوها زیر حد نرمال): هدف کم کردن حدود ۹ کیلو چربی و اضافه کردن ۳٫۵ کیلو عضله‌ست. روزی حدود ۱۸۵۰-۲۰۰۰ کیلوکالری (کمی کمتر از ۲۰۹۵ پیشنهادی دستگاه)، پروتئین ۱۳۰-۱۴۵ گرم در روز (حدود ۲ گرم به‌ازای هر کیلو؛ تو هر وعده یک منبع پروتئین)، قند و نوشابه حداقل، آب کافی و خواب ۷-۸ ساعته. چربی شکم با حرکات شکم آب نمی‌شه، با کسری کالری و زون ۲ کم می‌شه؛ حرکات شکم عضله‌ی زیرش رو می‌سازن.';
 
 /* ---------- state ---------- */
 const KEYS = {
