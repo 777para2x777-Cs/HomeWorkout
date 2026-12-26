@@ -1,6 +1,6 @@
 /* ===================== FitCore Home — app logic ===================== */
 'use strict';
-const APP_VERSION = '2026-12-23.1'; // bumped on every deploy — check against Settings to confirm the device isn't on stale cached code
+const APP_VERSION = '2026-12-26.1'; // bumped on every deploy — check against Settings to confirm the device isn't on stale cached code
 
 /* ---------- small utils ---------- */
 const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
@@ -120,9 +120,9 @@ const EXERCISES = {
   hammer_curl: { name: 'جلوبازو چکشی با دمبل', equipment: ['دمبل'], category: 'strength',
     video: 'https://www.youtube.com/results?search_query=dumbbell+hammer+curl',
     cues: ['کف دست‌ها رو به هم (مثل گرفتن چکش)', 'آرنج‌ها چسبیده به بدن، فقط ساعد بالا بیاد', 'برای قطر بازو و ساعد؛ بدن تاب نخوره'] },
-  band_curl: { name: 'جلوبازو با کش', equipment: ['کش مقاومتی'], category: 'strength',
-    video: 'https://www.youtube.com/results?search_query=resistance+band+bicep+curl',
-    cues: ['وسط کش رو زیر دو پا نگه دار، دسته‌ها با کف دست رو به جلو', 'آرنج‌ها ثابت، دسته‌ها رو تا جلوی شانه بالا بیار', 'در بالا ۱ ثانیه مکث و فشار، پایین‌آوردن آهسته (کش در کل دامنه کشش ثابت می‌ده)'] },
+  concentration_curl: { name: 'جلوبازو تمرکزی ایستاده با دمبل', equipment: ['دمبل'], category: 'strength',
+    video: 'https://www.youtube.com/results?search_query=standing+concentration+curl+dumbbell',
+    cues: ['پاها باز، از لگن جلو خم شو و دست آزاد رو روی زانو بذار؛ دست دمبل‌دار آویزون و صاف', 'بدون تکون خوردن بازو، فقط ساعد رو بالا بیار تا دمبل به نزدیک شانه برسه', 'در بالا ۱ ثانیه جلوبازو رو منقبض کن، آهسته پایین بیار؛ همه‌ی ست‌های یک دست، بعد دست دیگه'] },
   overhead_tricep_ext: { name: 'پشت‌بازو دمبل بالای سر', equipment: ['دمبل'], category: 'strength',
     video: 'https://www.youtube.com/results?search_query=dumbbell+overhead+tricep+extension',
     cues: ['یک دمبل رو با دو دست بالای سر بگیر', 'آرنج‌ها رو به جلو و نزدیک سر نگه دار، دمبل رو پشت سر پایین ببر', 'با صاف کردن آرنج بالا بیار؛ شکم منقبض تا کمر قوس نکنه'] },
@@ -265,7 +265,7 @@ const DAY_PLANS = [
       ] },
       { title: 'بازو (سوپرست: پشت‌بازو و جلوبازو پشت‌سرهم)', items: [
         { ex: 'overhead_tricep_ext', sets: 3, reps: '۱۰-۱۲', restSec: 30 },
-        { ex: 'band_curl', sets: 3, reps: '۱۲-۱۵', restSec: 60 },
+        { ex: 'concentration_curl', sets: 3, reps: '۱۰-۱۲ هر دست', restSec: 60 },
       ] },
       { title: 'شکم', items: [
         { ex: 'reverse_crunch', sets: 3, reps: '۱۵', restSec: 30 },
